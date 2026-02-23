@@ -1,0 +1,12 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: db-service
+  namespace: db-ns
+spec:
+  selector:
+    app: database
+  ports:
+  - port: 5432
+    targetPort: 5432
+  type: ClusterIP

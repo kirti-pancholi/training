@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Docker</title>
+</head>
+<body>
+  <h1>Send Message</h1>
+
+  <input id="text" type="text" />
+  <button onclick="send()">Send</button>
+
+  <h2> Messages</h2>
+  <ul id="messages"></ul>
+
+  <script>
+    function send() {
+      const text = document.getElementById("text").value;
+
+      fetch("http://localhost:30004/save", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text })
+      })
+      .then(() => {
+        document.getElementById("text").value = "";
+        loadMessages();
+      });
+    }
+
+    function loadMessages() {
+      fetch("http://localhost:30004/messages")
+        .then(res => res.json())
+        .then(data => {
+          const ul = document.getElementById("messages");
+          ul.innerHTML = "";
+
+          data.forEach(msg => {
+            const li = document.createElement("li");
+            li.innerText = msg.text;
+            ul.appendChild(li);
+          });
+        });
+    }
+
+    loadMessages();
+  </script>
+</body>
+</html>

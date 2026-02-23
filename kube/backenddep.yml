@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-dep
+  namespace: backend-ns
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+        - name: backend
+          image: kirtiiapp/demo:backend
+          imagePullPolicy: IfNotPresent
+          env:
+             - name: DB_USER
+               value: postgres
+             - name: DB_PASSWORD
+               value: app
+             - name: DB_DATABASE
+               value: mydb
+             - name: DB_HOST
+               value: db-service.db-ns.svc.cluster.local
+             - name: DB_PORT
+               value: "5432"
+          ports:
+             - containerPort: 5000

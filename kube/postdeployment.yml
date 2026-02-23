@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: database-dep
+  namespace: db-ns
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: database
+  template:
+    metadata:
+      labels:
+        app: database
+    spec:
+      containers:
+      - name: database
+        image: postgres:15
+        env:
+        - name: DB_DATABASE
+          value: mydb
+        - name: DB_USER
+          value: postgres
+        - name: DB_PASSWORD
+          value: app
+        ports:
+         - containerPort: 5432
+        volumeMounts:
+          - name: database-store 
+            mountPath: /var/lib/postgresql/data
+      volumes:
+        - name: database-store
+          persistentVolumeClaim:
+            claimName: db-pvc
+

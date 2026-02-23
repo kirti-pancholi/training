@@ -1,0 +1,7 @@
+name: three-tier
+description: k8s python
+runtime: python
+config:
+  pulumi:tags:
+    value:
+      pulumi:template: kubernetes-python
